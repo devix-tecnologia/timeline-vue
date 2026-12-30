@@ -13,7 +13,7 @@ const dirname = import.meta.dirname;
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 const isStorybook = !!process.env.STORYBOOK;
-const isCI = !!process.env.CI;
+const deveAnalisar = !!process.env.ANALISAR;
 
 // Stories no Chromium, com o `prefers-color-scheme` do tema informado
 const projetoStorybook = (
@@ -57,7 +57,7 @@ export default defineConfig({
       insertTypesEntry: true,
       copyDtsFiles: false,
     }),
-    !isCI &&
+    deveAnalisar &&
       visualizer({
         open: true,
       }),
@@ -84,7 +84,8 @@ export default defineConfig({
     },
     cssCodeSplit: true,
     // Dividir o CSS
-    emptyOutDir: false,
+    emptyOutDir: true,
+    copyPublicDir: isStorybook,
   },
   optimizeDeps: {
     exclude: isStorybook ? [] : ['vue', 'material-symbols/outlined.css'], // Não exclua no Storybook

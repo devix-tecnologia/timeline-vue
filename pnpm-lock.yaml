@@ -17,28 +17,25 @@ importers:
 
   .:
     dependencies:
-      '@fontsource/material-icons':
-        specifier: ^5.3.0
-        version: 5.3.0
-      date-fns:
-        specifier: ^4.4.0
-        version: 4.4.0
       material-symbols:
         specifier: ^0.48.0
         version: 0.48.0
       vue:
         specifier: ^3.5.44
         version: 3.5.44(typescript@6.0.3)
-      wrap-ansi:
-        specifier: ^9.0.0
-        version: 9.0.2
     devDependencies:
       '@chromatic-com/storybook':
         specifier: ^5.5.1
         version: 5.5.1(storybook@10.6.2(@types/react@19.2.7)(prettier@3.9.10)(react@19.3.1))
+      '@devix-tecnologia/marca':
+        specifier: ^0.2.0
+        version: 0.2.0(playwright@1.64.1)
       '@devix-tecnologia/padroes':
         specifier: ^0.6.0
         version: 0.6.0
+      '@fontsource/material-icons':
+        specifier: ^5.3.0
+        version: 5.3.0
       '@fullhuman/postcss-purgecss':
         specifier: ^8.0.0
         version: 8.0.0(postcss@8.5.30)
@@ -99,6 +96,9 @@ importers:
       cssnano:
         specifier: ^9.8.0
         version: 9.8.0(postcss@8.5.30)
+      date-fns:
+        specifier: ^4.4.0
+        version: 4.4.0
       eslint:
         specifier: ^10.12.0
         version: 10.12.0(supports-color@7.2.0)
@@ -249,6 +249,16 @@ packages:
   '@csstools/css-tokenizer@4.0.2':
     resolution: {integrity: sha512-OoKoR0f76dCY666JlcbhmVTs2drYj1GUXZTYTcbUgJjh9Nv41aFfZ21bPQTERm5+L5cBDo466NltB2lplS5GBw==}
     engines: {node: '>=20.19.0'}
+
+  '@devix-tecnologia/marca@0.2.0':
+    resolution: {integrity: sha512-1JC745LRCGbhpUZe6Mqsm98XDG58+TQVuau6+oh24OaC/DkRyM6OQenT7UFbN/35+hintmlaMvb+3ZzEYVjRxQ==}
+    engines: {node: '>=22.12.0'}
+    hasBin: true
+    peerDependencies:
+      playwright: '>=1.48.0'
+    peerDependenciesMeta:
+      playwright:
+        optional: true
 
   '@devix-tecnologia/padroes@0.6.0':
     resolution: {integrity: sha512-/uiK+ddIDPGVlISQxviTj1N7NzcZV1r81eAilPMlnGTbwZG3aXa1cagC2m/D6d1nAKpittNm79lWKglvhUKEUQ==}
@@ -5334,6 +5344,10 @@ snapshots:
     optional: true
 
   '@csstools/css-tokenizer@4.0.2': {}
+
+  '@devix-tecnologia/marca@0.2.0(playwright@1.64.1)':
+    optionalDependencies:
+      playwright: 1.64.1
 
   '@devix-tecnologia/padroes@0.6.0':
     dependencies:

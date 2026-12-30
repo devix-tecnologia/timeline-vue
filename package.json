@@ -29,18 +29,19 @@
     "format": "prettier --write .",
     "lint:fix": "eslint --fix .",
     "typecheck": "vue-tsc --noEmit && vue-tsc -p tsconfig.config.json",
-    "nomes": "padroes nomes-vedados"
+    "nomes": "padroes nomes-vedados",
+    "banner": "devix-marca banner docs/banner.html",
+    "build:analise": "cross-env ANALISAR=true pnpm build"
   },
   "dependencies": {
-    "@fontsource/material-icons": "^5.3.0",
-    "date-fns": "^4.4.0",
     "material-symbols": "^0.48.0",
-    "vue": "^3.5.44",
-    "wrap-ansi": "^9.0.2"
+    "vue": "^3.5.44"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^5.5.1",
+    "@devix-tecnologia/marca": "^0.2.0",
     "@devix-tecnologia/padroes": "^0.6.0",
+    "@fontsource/material-icons": "^5.3.0",
     "@fullhuman/postcss-purgecss": "^8.0.0",
     "@semantic-release/git": "11.0.1",
     "@semantic-release/github": "12.0.10",
@@ -61,6 +62,7 @@
     "autoprefixer": "^10.6.1",
     "cross-env": "^10.1.0",
     "cssnano": "^9.8.0",
+    "date-fns": "^4.4.0",
     "eslint": "^10.12.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-import": "^2.32.0",
@@ -95,10 +97,11 @@
   "module": "./dist/timeline-vue.es.js",
   "exports": {
     ".": {
-      "import": "./dist/timeline-vue.es.js",
-      "types": "./dist/index.d.ts"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/timeline-vue.es.js"
     },
-    "./dist/style.css": "./dist/style.css"
+    "./dist/style.css": "./dist/index.css",
+    "./dist/index.css": "./dist/index.css"
   },
   "publishConfig": {
     "access": "public"
