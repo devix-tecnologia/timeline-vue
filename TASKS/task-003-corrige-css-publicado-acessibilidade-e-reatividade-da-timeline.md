@@ -34,7 +34,7 @@ Defeitos encontrados ao usar a versão publicada (3.4.4) numa aplicação. Quem 
 
 <!-- [x] feito · [ ] em aberto · [ ] ... — adiado: <razão> para o que se decidiu não fazer -->
 
-- [ ] Nome do CSS gerado alinhado ao `exports`, conferido com `pnpm pack`
+- [x] Nome do CSS gerado alinhado ao `exports`, conferido com `pnpm pack` — feito na task-008
 - [ ] Contorno de foco visível com `:focus-visible`
 - [ ] Evento acionável pelo teclado (Enter e Espaço)
 - [ ] Evento de dia inteiro sem hora

@@ -1,8 +1,11 @@
-![TimelineDevix](https://github.com/devix-tecnologia/timeline-vue/blob/044648477f0b124c6968d4e84de6781d7633b984/docs/timeline_topo.png)
+![timeline-vue](docs/banner.png)
 
-# Timeline de Eventos DEVIX
+# @devix-tecnologia/timeline-vue
 
-Este é disponibiza componentes de linha do tempo de eventos utilizando Vue 3 e Typescript. Utiliza o Storybook para o desenvolvimento dos componentes seguindo o Design Atômico.
+[![npm](https://img.shields.io/npm/v/@devix-tecnologia/timeline-vue)](https://www.npmjs.com/package/@devix-tecnologia/timeline-vue)
+[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-yellow.svg)](LICENSE)
+
+Componentes de linha do tempo de eventos para Vue 3, em TypeScript. O desenvolvimento usa o Storybook e segue o Design Atômico.
 
 <div align="center">
 <img src="https://github.com/devix-tecnologia/timeline-vue/blob/91c3b94c6167ca02364507d58dc59bb804b3b51f/docs/timeline01.gif" width="300px"/>
@@ -15,7 +18,7 @@ Este é disponibiza componentes de linha do tempo de eventos utilizando Vue 3 e 
 ### Instalação
 
 ```sh
-yarn add @devix-tecnologia/timeline-vue
+pnpm add @devix-tecnologia/timeline-vue
 ```
 
 ### Formas de Importação
@@ -338,7 +341,7 @@ As telas usam os mesmos tokens `--cor-*` da [customização de estilos](#-custom
 - Para ver o projeto funcionando no Storybook basta rodar:
 
 ```sh
-yarn storybook
+pnpm storybook
 ```
 
 ### Executando com npm / yarn / pnpm
@@ -386,7 +389,7 @@ pnpm dlx storybook dev -p 6006
 
 ### Expor o Storybook para outras pessoas
 
-Para permitir acesso pela rede local, inicie o Storybook aceitando conexões externas:
+Para permitir acesso pela rede local, inicie o Storybook aceitando conexões externas. Faça isso só numa rede de confiança e com o Vite atualizado: o servidor de desenvolvimento não é feito para ficar exposto.
 
 ```sh
 # passa argumento extra ao script
@@ -397,17 +400,13 @@ pnpm storybook -- --host 0.0.0.0
 
 Depois, compartilhe o `http://<sua-ip-local>:6006` com quem você quiser na mesma rede.
 
-Para expor publicamente (internet), use uma ferramenta de túnel como `ngrok` ou `localtunnel`:
+Para mostrar pela internet, publique o Storybook gerado (`pnpm build:storybook`, pasta `storybook-static`), em vez de abrir o servidor de desenvolvimento por um túnel.
 
-```sh
-# com ngrok
-ngrok http 6006
+### Analisar o tamanho do pacote
 
-# ou usar localtunnel
-npx localtunnel --port 6006
-```
+`pnpm build:analise` gera o build e abre o `stats.html`, com o peso de cada módulo. O `pnpm build` não abre nada.
 
-Essas opções geram um URL público que você pode enviar para outras pessoas.
+### Enviar uma contribuição
 
 1. **Criar um Fork:** Acesse o repositório de origem no GitHub e clique em "Fork". Isso criará uma cópia do projeto na sua conta pessoal do GitHub.
 1. **Clonar ou Atualizar o Seu Fork:** Se ainda não clonou o seu fork para a máquina local, faça-o com `git clone [URL_DO_SEU_FORK]`. Se já possui o projeto clonado, certifique-se de que seu fork esteja atualizado em relação ao projeto de origem usando os comandos:

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>@devix-tecnologia/timeline-vue</title>
+    <link rel="stylesheet" href="../node_modules/@devix-tecnologia/marca/banner/banner.css" />
+    <style>
+      .trilho {
+        width: 1060px;
+        height: 6px;
+        border-radius: 3px;
+        background: linear-gradient(90deg, var(--verde) 0 60%, var(--linha) 60%);
+      }
+      .marco {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 4px solid #fff;
+        background: var(--verde);
+        box-shadow: var(--sombra-leve);
+        display: grid;
+        place-items: center;
+      }
+      .marco .icone {
+        width: 22px;
+        height: 22px;
+        background: var(--escuro);
+      }
+      .marco.agora {
+        background: var(--escuro);
+        outline: 4px solid var(--verde);
+      }
+      .marco.agora .icone {
+        background: var(--verde);
+      }
+      .marco.futuro {
+        background: var(--cinza-claro);
+      }
+      .evento {
+        width: 220px;
+        height: 70px;
+        padding: 10px 16px;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: var(--sombra-leve);
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+      }
+      .evento small {
+        font: 700 14px var(--mono);
+        color: var(--cinza-escuro);
+      }
+      .evento b {
+        grid-column: 1;
+        font-size: 19px;
+      }
+      .evento em {
+        grid-area: 1 / 2 / 3;
+        font-style: normal;
+        font-weight: 700;
+        font-size: 13px;
+        color: var(--cinza-escuro);
+      }
+      .evento.agora {
+        background: var(--escuro);
+        color: #fff;
+      }
+      .evento.agora small,
+      .evento.agora em {
+        color: var(--verde);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="banner">
+      <div class="logo" role="img" aria-label="Devix"></div>
+      <div class="handle">@DEVIX-TECNOLOGIA</div>
+      <h1 class="titulo">TIMELINE-VUE<i>.</i></h1>
+      <div class="faixa">LINHA DO TEMPO DE EVENTOS PARA VUE 3</div>
+      <div class="cena">
+        <div class="trilho" style="left: 110px; top: 226px"></div>
+        <div class="marco feito" style="left: 237px; top: 206px">
+          <span class="icone check"></span>
+        </div>
+        <div class="evento feito" style="left: 150px; top: 260px">
+          <small>09:00</small><b>Consulta</b><em>realizado</em>
+        </div>
+        <div class="marco feito" style="left: 493px; top: 206px">
+          <span class="icone check"></span>
+        </div>
+        <div class="evento feito" style="left: 406px; top: 260px">
+          <small>10:30</small><b>Vacina</b><em>realizado</em>
+        </div>
+        <div class="marco agora" style="left: 749px; top: 206px">
+          <span class="icone raio"></span>
+        </div>
+        <div class="evento agora" style="left: 662px; top: 260px">
+          <small>14:00</small><b>Entrega</b><em>agora</em>
+        </div>
+        <div class="marco futuro" style="left: 1005px; top: 206px"></div>
+        <div class="evento futuro" style="left: 918px; top: 260px">
+          <small>16:15</small><b>Reunião</b><em>previsto</em>
+        </div>
+      </div>
+      <div class="base">
+        <span><b>#</b>vue</span><span><b>#</b>timeline</span><span><b>#</b>agenda</span
+        ><span><b>#</b>storybook</span>
+      </div>
+    </div>
+  </body>
+</html>
