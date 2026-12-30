@@ -1,0 +1,33 @@
+name: Verificar
+
+on:
+  push:
+    branches: [main, develop, staging]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  nomes:
+    name: Nomes vedados
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v5
+        with:
+          version: '11.28'
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .tool-versions
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec padroes nomes-vedados --ci
+        env:
+          NOMES_VEDADOS: ${{ secrets.NOMES_VEDADOS }}

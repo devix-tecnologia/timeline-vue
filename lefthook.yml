@@ -1,0 +1,8 @@
+pre-commit:
+  commands:
+    nomes-vedados:
+      run: pnpm exec padroes nomes-vedados --stage
+commit-msg:
+  commands:
+    nomes-vedados:
+      run: pnpm exec padroes nomes-vedados --mensagem {1}

@@ -31,3 +31,4 @@ storybook-static
 # Ignore bundle analysis files
 stats.epub
 stats.html
+eslint-report.json
